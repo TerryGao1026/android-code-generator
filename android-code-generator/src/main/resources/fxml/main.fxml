@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 主界面布局 -->
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.terrygao.codegen.ui.MainController">
+    <center>
+        <SplitPane>
+            <items>
+                <ScrollPane fitToWidth="true">
+                    <content>
+                        <VBox spacing="12" padding="15">
+                            <children>
+                                <Label text="模板选择"/>
+                                <ComboBox fx:id="templateComboBox" prefWidth="250"/>
+
+                                <Label text="包名 (package)"/>
+                                <TextField fx:id="packageField" promptText="例如：com.example.app"/>
+
+                                <Label text="类名 (className)"/>
+                                <TextField fx:id="classField" promptText="例如：MainActivity"/>
+
+                                <Label text="布局名 (layoutName) - 不含前缀 R.layout."/>
+                                <TextField fx:id="layoutField" promptText="例如：activity_main"/>
+
+                                <Label text="数据类型 (Adapter 用)"/>
+                                <TextField fx:id="dataTypeField" promptText="例如：User"/>
+
+                                <Label text="Item 布局名 (Adapter 用)"/>
+                                <TextField fx:id="itemLayoutField" promptText="例如：item_user"/>
+
+                                <CheckBox fx:id="viewBindingCheck" text="启用 ViewBinding"/>
+                                <CheckBox fx:id="clickListenerCheck" text="生成点击监听"/>
+                                <CheckBox fx:id="liveDataCheck" text="启用 LiveData (ViewModel)"/>
+
+                                <HBox spacing="10">
+                                    <children>
+                                        <Button fx:id="generateBtn" text="生成预览" prefWidth="120"/>
+                                        <Button fx:id="exportBtn" text="导出代码" prefWidth="120"/>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+                <VBox spacing="8" padding="10">
+                    <children>
+                        <Label text="代码预览"/>
+                        <TextArea fx:id="previewArea" prefWidth="600" prefHeight="600"
+                                  wrapText="false" style="-fx-font-family: 'Consolas'; -fx-font-size: 12px;"/>
+                    </children>
+                </VBox>
+            </items>
+        </SplitPane>
+    </center>
+</BorderPane>
