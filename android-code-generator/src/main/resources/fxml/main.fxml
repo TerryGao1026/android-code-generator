@@ -1,17 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 主界面布局 -->
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.geometry.Insets?>
 
-<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml"
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.terrygao.codegen.ui.MainController">
+
     <center>
         <SplitPane>
             <items>
                 <ScrollPane fitToWidth="true">
                     <content>
-                        <VBox spacing="12" padding="15">
+                        <VBox spacing="12">
+                            <padding>
+                                <Insets top="15" right="15" bottom="15" left="15"/>
+                            </padding>
                             <children>
                                 <Label text="模板选择"/>
                                 <ComboBox fx:id="templateComboBox" prefWidth="250"/>
@@ -45,14 +49,22 @@
                         </VBox>
                     </content>
                 </ScrollPane>
-                <VBox spacing="8" padding="10">
+
+                <VBox spacing="8">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
                     <children>
                         <Label text="代码预览"/>
-                        <TextArea fx:id="previewArea" prefWidth="600" prefHeight="600"
-                                  wrapText="false" style="-fx-font-family: 'Consolas'; -fx-font-size: 12px;"/>
+                        <TextArea fx:id="previewArea"
+                                  prefWidth="600"
+                                  prefHeight="600"
+                                  wrapText="false"
+                                  style="-fx-font-family: 'Consolas'; -fx-font-size: 12px;"/>
                     </children>
                 </VBox>
             </items>
         </SplitPane>
     </center>
+
 </BorderPane>

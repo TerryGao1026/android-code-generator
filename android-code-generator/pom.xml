@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Maven 项目配置：使用 Java 17、JavaFX、FreeMarker -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -20,6 +19,18 @@
   </properties>
 
   <dependencies>
+    <!-- JavaFX 模块（IDE 解析需要）。如果跨平台打包，可按需增加 graphics/web 等 -->
+    <dependency>
+      <groupId>org.openjfx</groupId>
+      <artifactId>javafx-controls</artifactId>
+      <version>${javafx.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.openjfx</groupId>
+      <artifactId>javafx-fxml</artifactId>
+      <version>${javafx.version}</version>
+    </dependency>
+
     <!-- FreeMarker 模板引擎 -->
     <dependency>
       <groupId>org.freemarker</groupId>
@@ -37,7 +48,7 @@
 
   <build>
     <plugins>
-      <!-- JavaFX 运行插件 -->
+      <!-- JavaFX 运行插件：声明需要的模块 -->
       <plugin>
         <groupId>org.openjfx</groupId>
         <artifactId>javafx-maven-plugin</artifactId>
@@ -45,6 +56,10 @@
         <configuration>
           <mainClass>com.terrygao.codegen.MainApp</mainClass>
           <javafxVersion>${javafx.version}</javafxVersion>
+          <modules>
+            <module>javafx.controls</module>
+            <module>javafx.fxml</module>
+          </modules>
         </configuration>
       </plugin>
     </plugins>
