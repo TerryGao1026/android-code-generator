@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.terrygao.codegen.ui.DynamicController">
+    <center>
+        <SplitPane>
+            <items>
+                <ScrollPane fitToWidth="true">
+                    <content>
+                        <VBox spacing="12">
+                            <padding>
+                                <Insets top="15" right="15" bottom="15" left="15"/>
+                            </padding>
+                            <children>
+                                <Label text="模板 (Java 类)"/>
+                                <ComboBox fx:id="templateCombo" prefWidth="320"/>
+
+                                <Label text="包名"/>
+                                <TextField fx:id="packageField"/>
+
+                                <Label text="类名"/>
+                                <TextField fx:id="classField"/>
+
+                                <Label text="方法选择 (公有)"/>
+                                <VBox fx:id="methodsBox" spacing="6"/>
+
+                                <HBox spacing="10">
+                                    <children>
+                                        <Button fx:id="generateBtn" text="刷新预览"/>
+                                        <Button fx:id="exportBtn" text="生成当前类"/>
+                                        <Button fx:id="generateAllBtn" text="生成全部类"/>
+                                        <Button fx:id="resetBtn" text="重置记忆"/>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <VBox spacing="8">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <children>
+                        <Label text="代码预览"/>
+                        <TextArea fx:id="previewArea"
+                                  prefWidth="600"
+                                  prefHeight="600"
+                                  wrapText="false"
+                                  style="-fx-font-family: Consolas; -fx-font-size: 12px;"/>
+                    </children>
+                </VBox>
+            </items>
+        </SplitPane>
+    </center>
+</BorderPane>

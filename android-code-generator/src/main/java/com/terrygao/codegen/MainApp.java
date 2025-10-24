@@ -8,19 +8,22 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 /**
- * 程序入口：加载主界面 FXML
+ * 程序入口：加载动态模板界面
  */
 public class MainApp extends Application {
 
     @Override
     public void start(Stage primaryStage) throws IOException {
         FXMLLoader loader = new FXMLLoader(
-                MainApp.class.getResource("/fxml/main.fxml"));
+                MainApp.class.getResource("/fxml/dynamic.fxml")); // 修改为 dynamic.fxml
+        if (loader.getLocation() == null) {
+            throw new IllegalStateException("无法找到 /fxml/dynamic.fxml，请确认文件在 src/main/resources/fxml 下");
+        }
         Scene scene = new Scene(loader.load());
-        primaryStage.setTitle("Android Code Generator");
+        primaryStage.setTitle("Android Code Generator (Dynamic Templates)");
         primaryStage.setScene(scene);
-        primaryStage.setWidth(1000);
-        primaryStage.setHeight(680);
+        primaryStage.setWidth(1100);
+        primaryStage.setHeight(750);
         primaryStage.show();
     }
 

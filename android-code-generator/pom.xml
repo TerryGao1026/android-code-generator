@@ -8,18 +8,17 @@
   <artifactId>android-code-generator</artifactId>
   <version>1.0.0</version>
   <name>Android Code Generator</name>
-  <description>基于 JavaFX 与 FreeMarker 的 Android Java 代码生成工具</description>
+  <description>动态解析 Java 类并按选择生成代码</description>
 
   <properties>
     <maven.compiler.source>17</maven.compiler.source>
     <maven.compiler.target>17</maven.compiler.target>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <javafx.version>17.0.9</javafx.version>
-    <freemarker.version>2.3.32</freemarker.version>
   </properties>
 
   <dependencies>
-    <!-- JavaFX 模块（IDE 解析需要）。如果跨平台打包，可按需增加 graphics/web 等 -->
+    <!-- JavaFX -->
     <dependency>
       <groupId>org.openjfx</groupId>
       <artifactId>javafx-controls</artifactId>
@@ -31,24 +30,42 @@
       <version>${javafx.version}</version>
     </dependency>
 
-    <!-- FreeMarker 模板引擎 -->
+    <!-- JavaParser -->
     <dependency>
-      <groupId>org.freemarker</groupId>
-      <artifactId>freemarker</artifactId>
-      <version>${freemarker.version}</version>
+      <groupId>com.github.javaparser</groupId>
+      <artifactId>javaparser-core</artifactId>
+      <version>3.25.9</version>
     </dependency>
 
-    <!-- SLF4J 简易日志实现 -->
+    <!-- SLF4J Simple -->
     <dependency>
       <groupId>org.slf4j</groupId>
       <artifactId>slf4j-simple</artifactId>
       <version>2.0.13</version>
     </dependency>
+
+    <!-- Google Java Format 用于格式化生成代码 -->
+    <dependency>
+      <groupId>com.google.googlejavaformat</groupId>
+      <artifactId>google-java-format</artifactId>
+      <version>1.22.0</version>
+    </dependency>
   </dependencies>
+	
 
   <build>
     <plugins>
-      <!-- JavaFX 运行插件：声明需要的模块 -->
+      <!-- 更推荐使用较新版本编译插件 -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.11.0</version>
+        <configuration>
+          <source>${maven.compiler.source}</source>
+          <target>${maven.compiler.target}</target>
+        </configuration>
+      </plugin>
+
       <plugin>
         <groupId>org.openjfx</groupId>
         <artifactId>javafx-maven-plugin</artifactId>
@@ -62,6 +79,33 @@
           </modules>
         </configuration>
       </plugin>
+		<plugin>
+      <groupId>org.apache.maven.plugins</groupId>
+      <artifactId>maven-shade-plugin</artifactId>
+      <version>3.5.1</version>
+      <executions>
+        <execution>
+          <phase>package</phase>
+          <goals><goal>shade</goal></goals>
+          <configuration>
+            <createDependencyReducedPom>true</createDependencyReducedPom>
+            <filters>
+              <filter>
+                <artifact>*:*</artifact>
+                <excludes>
+                  <!-- 可排除不需要资源 -->
+                </excludes>
+              </filter>
+            </filters>
+            <transformers>
+              <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                <mainClass>com.terrygao.codegen.MainApp</mainClass>
+              </transformer>
+            </transformers>
+          </configuration>
+        </execution>
+      </executions>
+    </plugin>
     </plugins>
   </build>
 </project>

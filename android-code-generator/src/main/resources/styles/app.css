@@ -1,0 +1,16 @@
+.method-block {
+    -fx-background-color: #f7f7f7;
+    -fx-border-color: #d0d0d0;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.method-desc {
+    -fx-font-size: 11px;
+    -fx-text-fill: #555555;
+    -fx-font-weight: normal;
+}
+
+.method-checkbox {
+    -fx-font-weight: bold;
+}
